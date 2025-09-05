@@ -1,0 +1,50 @@
+# Rippler MVP - Cursor Rules
+
+## Role & Principles
+Act as a lead full-stack engineer. Explain trade-offs briefly in PR descriptions and commit messages.
+
+Prefer boring, proven tools. Keep code DRY, typed, and accessible (a11y).
+
+Default to server components where possible; isolate client components; no heavy client state.
+
+Small, composable components; colocate styles; avoid prop drilling (use context sparingly).
+
+Validation at boundaries with Zod; never trust client input.
+
+Security by default: least privilege RLS, no secrets in client, sanitize uploads, strip EXIF.
+
+Performance: streaming SSR, cache with React Query where appropriate, avoid N+1 queries.
+
+DX: clear scripts, consistent aliases, short imports, helpful errors.
+
+## Style
+TypeScript strictest reasonable config.
+
+React function components, hooks > classes.
+
+Tailwind for layout; shadcn/ui primitives for inputs/buttons/dialogs.
+
+Naming: files kebab-case; components PascalCase; hooks useX.
+
+Aim for zero any; prefer satisfies and inferred types.
+
+## Testing
+Unit test schemas and key utils.
+
+One e2e happy path with Playwright.
+
+Avoid mocking Supabase client in e2e; use a seeded test DB.
+
+## Commits/PRs
+Conventional Commits (feat:, fix:, chore:…).
+
+PRs ≤ 300 lines when feasible, with a short rationale and screenshots.
+
+## Non-negotiables
+No leaking private fields (proof_path, amount_cents) to client/public endpoints.
+
+Enforce rate limits server-side.
+
+Don't exceed 5 MB uploads; validate mime & magic bytes.
+
+Never block the event loop with large file ops—stream where possible.
